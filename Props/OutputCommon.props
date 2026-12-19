@@ -26,9 +26,6 @@
     <IntDir>$(_ObjBaseDir)\$(_ConfigName)</IntDir>
     <IntermediateOutputPath>$(IntDir)\</IntermediateOutputPath>
     <_IntermediateOutputPath>$(IntDir)\</_IntermediateOutputPath>
-
-    <!--  デフォルトでライブラリプロジェクトの出力先を指定しておく  -->
-    <OutDir>$(_LibOutDir)\</OutDir>
   </PropertyGroup>
 
   <!--  C++/CLI ラッパー または C++ プロジェクトのの設定  -->
