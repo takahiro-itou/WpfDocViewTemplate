@@ -31,7 +31,7 @@
 
   <Import Project="$(MSBuildThisFileDirectory)Props\Configuration.props" />
   <Import Project="..\Props\OutputLibs.props" />
-  <Import Project="..\Props\OutputCommon.props" />
+  <Import Project="..\Props\LinkOptions.props" />
 
   <!--
     Import in Directory.Build.props
