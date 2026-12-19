@@ -7,7 +7,7 @@
     xmlns:local="clr-namespace:ViewVb"
     xmlns:r="clr-namespace:ViewVb.Lang"
     xmlns:WpfControl.Sample="clr-namespace:WpfControl.Sample;assembly=WpfControl"
-    Title="{x:Static r:Strings.MainWindowTitle}"
+    Title="MainWindow"
     Height="448" Width="384"
 >
   <Window.Icon>
@@ -22,10 +22,6 @@
         x:Name="SampleControl1"
         Height="112"
         Margin="16,8,16,8"
-        ClearButtonLabel="{x:Static r:Strings.ButtonClear}"
-        InputLabel="{x:Static r:Strings.LabelInput}"
-        OutputLabel="{x:Static r:Strings.LabelOutput}"
-        RunButtonLabel="{x:Static r:Strings.ButtonRun}"
     />
   </StackPanel>
 

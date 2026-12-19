@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <PropertyGroup Condition="'$(_BuildTopDir)' == ''">
+    <_BuildTopDir>$(MSBuildThisFileDirectory)</_BuildTopDir>
+    <_BinBaseDir>$(_BuildTopDir)Bin</_BinBaseDir>
+    <_LibBaseDir>$(_BuildTopDir)Libs</_LibBaseDir>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <_ActualProjectName>$(MSBuildProjectName)</_ActualProjectName>
+    <_ActualProjectName
+        Condition="$(MSBuildProjectName.EndsWith('_wpftmp'))"
+    >$([System.Text.RegularExpressions.Regex]::Replace(
+        $(MSBuildProjectName),
+        '_[a-z0-9]{8}_wpftmp$',
+        ''))</_ActualProjectName>
+    <_ObjBaseDir>$(_BuildTopDir)Objs\$(_ActualProjectName)</_ObjBaseDir>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectExtension)' != '.vcxproj'">
+    <BaseIntermediateOutputPath
+    >$(_ObjBaseDir)\</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath
+    >$(_ObjBaseDir)\</MSBuildProjectExtensionsPath>
+  </PropertyGroup>
+
+  <!--  ターゲットフレームワークの確認  -->
+  <PropertyGroup>
+    <!--  まず TargetFramework  の値をそのまま代入  -->
+    <_EffTargetFw>$(TargetFramework)</_EffTargetFw>
+
+    <!--  もし空であれば 'Native' で上書き  -->
+    <_EffTargetFw Condition="'$(_EffTargetFw)' == ''">Native</_EffTargetFw>
+  </PropertyGroup>
+
+  <!--  出力ディレクトリに付けるコンフィグ等の名前を確認  -->
+  <PropertyGroup>
+    <_ConfigName>$(Platform)-$(Configuration)</_ConfigName>
+    <_OutDirConfig>$(_ConfigName)\$(_EffTargetFw)</_OutDirConfig>
+    <_ProjOutConfig>$(_OutDirConfig)\$(_ActualProjectName)</_ProjOutConfig>
+  </PropertyGroup>
+
+  <!--  NET プロジェクト (C#, VB.NET) の設定  -->
+  <PropertyGroup
+      Condition="'$(MSBuildProjectExtension)' != '.vcxproj'">
+    <IntDir>$(_ObjBaseDir)\$(_ConfigName)</IntDir>
+    <IntermediateOutputPath>$(IntDir)\</IntermediateOutputPath>
+    <_IntermediateOutputPath>$(Intdir)\</_IntermediateOutputPath>
+
+    <_LibOutDir>$(_LibBaseDir)\$(_ProjOutConfig)</_LibOutDir>
+    <_AppOutDir>$(_BinBaseDir)\$(_OutDirConfig)</_AppOutDir>
+
+    <!--  デフォルトでライブラリプロジェクトの出力先を指定しておく  -->
+    <OutDir>$(_LibOutDir)\</OutDir>
+  </PropertyGroup>
+
+  <!--  C++/CLI ラッパー または C++ プロジェクトのの設定  -->
+  <PropertyGroup
+      Condition="'$(MSBuildProjectExtension)' == '.vcxproj'"
+  >
+    <IntDir>$(_ObjBaseDir)\$(_OutDirConfig)\</IntDir>
+    <OutDir>$(_LibBaseDir)\$(_OutDirConfig)\$(_ActualProjectName)\</OutDir>
+  </PropertyGroup>
+
+</Project>
