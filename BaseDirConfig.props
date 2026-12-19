@@ -21,4 +21,34 @@
     >$(_ObjBaseDir)\</MSBuildProjectExtensionsPath>
   </PropertyGroup>
 
+  <!--  出力ディレクトリに付けるコンフィグ等の名前を確認  -->
+  <PropertyGroup>
+    <_ConfigName>$(Platform)-$(Configuration)</_ConfigName>
+    <_OutDirConfig>$(_ConfigName)\$(TargetFramework)</_OutDirConfig>
+  </PropertyGroup>
+
+  <!--  NET プロジェクト (C#, VB.NET) の設定  -->
+  <PropertyGroup
+      Condition="'$(MSBuildProjectExtension)' != '.vcxproj'">
+    <IntDir>$(_ObjBaseDir)\$(_ConfigName)</IntDir>
+    <IntermediateOutputPath>$(IntDir)\</IntermediateOutputPath>
+    <_IntermediateOutputPath>$(Intdir)\</_IntermediateOutputPath>
+  </PropertyGroup>
+
+  <!--  C++/CLI ラッパーの設定  -->
+  <PropertyGroup
+      Condition="'$(MSBuildProjectExtension)' == '.vcxproj' And '$(TargetFramework)' != ''"
+  >
+    <IntDir>$(_ObjBaseDir)\$(_OutDirConfig)\</IntDir>
+    <OutDir>$(_LibBaseDir)\$(_OutDirConfig)\$(MSBuildProjectName)\</OutDir>
+  </PropertyGroup>
+
+  <!--  C++ プロジェクトの設定  -->
+  <PropertyGroup
+      Condition="'$(MSBuildProjectExtension)' == '.vcxproj' And '$(TargetFramework)' == ''"
+  >
+    <IntDir>$(_ObjBaseDir)\$(_ConfigName)\Native\</IntDir>
+    <OutDir>$(_LibBaseDir)\$(_ConfigName)\Native\$(MSBuildProjectName)\</OutDir>
+  </PropertyGroup>
+
 </Project>
