@@ -15,6 +15,9 @@
     <_ConfigName>$(Platform)-$(Configuration)</_ConfigName>
     <_OutDirConfig>$(_ConfigName)\$(_EffTargetFw)</_OutDirConfig>
     <_ProjOutConfig>$(_OutDirConfig)\$(_ActualProjectName)</_ProjOutConfig>
+
+    <_LibOutDir>$(_LibBaseDir)\$(_ProjOutConfig)</_LibOutDir>
+    <_AppOutDir>$(_BinBaseDir)\$(_OutDirConfig)</_AppOutDir>
   </PropertyGroup>
 
   <!--  NET プロジェクト (C#, VB.NET) の設定  -->
@@ -23,9 +26,6 @@
     <IntDir>$(_ObjBaseDir)\$(_ConfigName)</IntDir>
     <IntermediateOutputPath>$(IntDir)\</IntermediateOutputPath>
     <_IntermediateOutputPath>$(IntDir)\</_IntermediateOutputPath>
-
-    <_LibOutDir>$(_LibBaseDir)\$(_ProjOutConfig)</_LibOutDir>
-    <_AppOutDir>$(_BinBaseDir)\$(_OutDirConfig)</_AppOutDir>
 
     <!--  デフォルトでライブラリプロジェクトの出力先を指定しておく  -->
     <OutDir>$(_LibOutDir)\</OutDir>
@@ -36,7 +36,7 @@
       Condition="'$(MSBuildProjectExtension)' == '.vcxproj'"
   >
     <IntDir>$(_ObjBaseDir)\$(_OutDirConfig)\</IntDir>
-    <OutDir>$(_LibBaseDir)\$(_OutDirConfig)\$(_ActualProjectName)\</OutDir>
+    <OutDir>$(_LibOutDir)\</OutDir>
   </PropertyGroup>
 
 </Project>
