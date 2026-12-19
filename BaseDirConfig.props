@@ -34,6 +34,7 @@
   <PropertyGroup>
     <_ConfigName>$(Platform)-$(Configuration)</_ConfigName>
     <_OutDirConfig>$(_ConfigName)\$(_EffTargetFw)</_OutDirConfig>
+    <_ProjOutConfig>$(_OutDirConfig)\$(MSBuildProjectName)</_ProjOutConfig>
   </PropertyGroup>
 
   <!--  NET プロジェクト (C#, VB.NET) の設定  -->
@@ -42,6 +43,12 @@
     <IntDir>$(_ObjBaseDir)\$(_ConfigName)</IntDir>
     <IntermediateOutputPath>$(IntDir)\</IntermediateOutputPath>
     <_IntermediateOutputPath>$(Intdir)\</_IntermediateOutputPath>
+
+    <_LibOutDir>$(_LibBaseDir)\$(_ProjOutConfig)</_LibOutDir>
+    <_AppOutDir>$(_BinBaseDir)\$(_OutDirConfig)</_AppOutDir>
+
+    <!--  デフォルトでライブラリプロジェクトの出力先を指定しておく  -->
+    <OutDir>$(_LibOutDir)\</OutDir>
   </PropertyGroup>
 
   <!--  C++/CLI ラッパー または C++ プロジェクトのの設定  -->
