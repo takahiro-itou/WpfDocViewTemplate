@@ -3,9 +3,19 @@
 
   <PropertyGroup Condition="'$(_BuildTopDir)' == ''">
     <_BuildTopDir>$(MSBuildThisFileDirectory)</_BuildTopDir>
-    <_ObjBaseDir>$(_BuildTopDir)Objs\$(MSBuildProjectName)</_ObjBaseDir>
     <_BinBaseDir>$(_BuildTopDir)Bin</_BinBaseDir>
     <_LibBaseDir>$(_BuildTopDir)Libs</_LibBaseDir>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <_ActualProjectName>$(MSBuildProjectName)</_ActualProjectName>
+    <_ActualProjectName
+        Condition="$(MSBuildProjectName.EndsWith('_wpftmp'))"
+    >$([System.Text.RegularExpressions.Regex]::Replace(
+        $(MSBuildProjectName),
+        '_[a-z0-9]{8}_wpftmp$',
+        ''))</_ActualProjectName>
+    <_ObjBaseDir>$(_BuildTopDir)Objs\$(_ActualProjectName)</_ObjBaseDir>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(MSBuildProjectExtension)' != '.vcxproj'">
@@ -28,7 +38,7 @@
   <PropertyGroup>
     <_ConfigName>$(Platform)-$(Configuration)</_ConfigName>
     <_OutDirConfig>$(_ConfigName)\$(_EffTargetFw)</_OutDirConfig>
-    <_ProjOutConfig>$(_OutDirConfig)\$(MSBuildProjectName)</_ProjOutConfig>
+    <_ProjOutConfig>$(_OutDirConfig)\$(_ActualProjectName)</_ProjOutConfig>
   </PropertyGroup>
 
   <!--  NET プロジェクト (C#, VB.NET) の設定  -->
@@ -50,7 +60,7 @@
       Condition="'$(MSBuildProjectExtension)' == '.vcxproj'"
   >
     <IntDir>$(_ObjBaseDir)\$(_OutDirConfig)\</IntDir>
-    <OutDir>$(_LibBaseDir)\$(_OutDirConfig)\$(MSBuildProjectName)\</OutDir>
+    <OutDir>$(_LibBaseDir)\$(_OutDirConfig)\$(_ActualProjectName)\</OutDir>
   </PropertyGroup>
 
 </Project>
