@@ -12,10 +12,12 @@
     <Import Project="$(MSBuildThisFileDirectory)\BaseDirConfig.props" />
   </ImportGroup>
 
+  <PropertyGroup>
+    <_CurPropsDir>$(MSBuildThisFileDirectory)\Props</_CurPropsDir>
+  </PropertyGroup>
   <ImportGroup
       Label="CustomProps"
   >
-    <_CurPropsDir>$(MSBuildThisFileDirectory)\Props</_CurPropsDir>
     <Import Project="$(_CurPropsDir)\VcxProjectConfigs.props" />
   </ImportGroup>
 
