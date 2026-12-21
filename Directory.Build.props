@@ -8,15 +8,12 @@
   </PropertyGroup>
   <Import Project="$(_ParentProps)" Condition="Exists('$(_ParentProps)')" />
 
-  <ImportGroup Label="ProjectConfigurations">
+  <ImportGroup Label="CustomProps">
     <Import Project="$(MSBuildThisFileDirectory)\BaseDirConfig.props" />
   </ImportGroup>
 
-  <ImportGroup Label="ProjectConfigurations">
+  <ImportGroup Label="CustomProps">
     <Import Project="Props\ProjectConfigs.props" />
-  </ImportGroup>
-
-  <ImportGroup Label="PropertySheets">
     <Import Project="Props\Definitions.props" />
     <Import Project="Props\BuildOptions.props" />
   </ImportGroup>
