@@ -16,7 +16,7 @@
       Label="CustomProps"
   >
     <_CurPropsDir>$(MSBuildThisFileDirectory)\Props</_CurPropsDir>
-    <Import Project="$(_CurPropsDir)\ProjectConfigs.props" />
+    <Import Project="$(_CurPropsDir)\VcxProjectConfigs.props" />
   </ImportGroup>
 
 </Project>
