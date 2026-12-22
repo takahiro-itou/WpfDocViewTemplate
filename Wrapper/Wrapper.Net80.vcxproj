@@ -33,11 +33,8 @@
   <Import Project="..\Props\OutputLibs.props" />
   <Import Project="..\Props\LinkOptions.props" />
 
-  <!--
-    Import in Directory.Build.props
   <Import Project="..\Props\Definitions.props" />
   <Import Project="..\Props\BuildOptions.props" />
-  -->
 
   <Import Project="$(MSBuildThisFileDirectory)Props\PreCompile.props" />
   <Import Project="$(MSBuildThisFileDirectory)Props\LinkOptions.props" />
