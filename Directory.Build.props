@@ -16,6 +16,7 @@
     <_CurPropsDir>$(MSBuildThisFileDirectory)\Props</_CurPropsDir>
   </PropertyGroup>
   <ImportGroup
+      Condition="'$(MSBuildProjectExtension)' == '.vcxproj'"
       Label="CustomProps"
   >
     <Import Project="$(_CurPropsDir)\VcxProjectConfigs.props" />
